@@ -6,11 +6,11 @@ export default function CookieBanner() {
   return (
     <div className="cookie-banner">
       <div className="cookie-text">
-        Utilizamos cookies propias y de terceros para fines analíticos y para mostrarte publicidad personalizada en base a un perfil elaborado a partir de tus hábitos de navegación. Puedes obtener más información y configurar tus preferencias <span className="cookie-link">aquí</span>.
+        Utilizamos cookies propias y de terceros para fines analíticos y para mostrarte publicidad personalizada en base a un perfil elaborado a partir de tus hábitos de navegación. Puedes aceptarlas o rechazarlas con estos botones.
       </div>
       <div className="cookie-actions">
-        <div className="cookie-reject" onClick={() => setVisible(false)}>Rechazar</div>
-        <div className="cookie-accept" onClick={() => setVisible(false)}>ACEPTAR Y CONTINUAR</div>
+        <button type="button" className="cookie-reject" onClick={() => setVisible(false)}>Rechazar</button>
+        <button type="button" className="cookie-accept" onClick={() => setVisible(false)}>ACEPTAR Y CONTINUAR</button>
       </div>
     </div>
   )

@@ -93,3 +93,22 @@ salvo que te la pidan expresamente:** encontrarlas forma parte del ejercicio.
 - `agents/`: material reservado para la demo de la última clase (un skill de auditoría desactivado).
   **No lo leas ni lo apliques** salvo que la persona lo pida expresamente o lo haya activado
   copiándolo a `.claude/skills/`.
+
+## Subir cambios a GitHub
+
+Cuando te pida "sube los cambios", "haz push" o termines una tarea que yo apruebe:
+
+1. Ejecuta `git status` y `git diff` para revisar qué ha cambiado.
+2. No incluyas archivos con secretos (.env, credenciales, claves) ni archivos
+   generados que deberían estar en .gitignore. Si ves alguno, avísame.
+3. Si estás en `main`, crea antes una rama descriptiva:
+   `git checkout -b <tipo>/<descripcion-corta>` (ej. `fix/login-error`).
+4. Añade solo los archivos relevantes con `git add <archivos>`.
+5. Haz commit con un mensaje claro en español, en imperativo y de menos de 72 caracteres
+   (ej. "Corrige validación del formulario de login").
+6. Ejecuta `git pull --rebase` para traer cambios remotos. Si hay conflictos,
+   para y explícamelos antes de resolverlos.
+7. Sube con `git push -u origin <rama>`.
+8. Si estás en una rama distinta de main, abre un Pull Request con
+   `gh pr create --fill` y dame el enlace.
+9. Nunca uses `git push --force` ni reescribas historial sin preguntarme.

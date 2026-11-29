@@ -7,15 +7,17 @@ export const leadStory = {
   kicker: 'EN VIVO',
   title: 'Los líderes mundiales cierran la cumbre del clima con un acuerdo de mínimos y muchas preguntas abiertas',
   summary:
-    'Tras dos semanas de negociaciones, los representantes de 190 países firmaron un texto que, según los expertos, no garantiza la reducción de emisiones necesaria. Las organizaciones ecologistas ya han anunciado movilizaciones en varias capitales europeas para el próximo fin de semana y piden a los gobiernos que revisen sus compromisos antes de que acabe el año.',
+    'Tras dos semanas de negociaciones, la representación de 190 países firmó un texto que, según especialistas, no garantiza la reducción de emisiones necesaria. Las organizaciones ecologistas ya han anunciado movilizaciones en varias capitales europeas para el próximo fin de semana y piden a los gobiernos que revisen sus compromisos antes de que acabe el año.',
   bullets: [
     'El acuerdo no fija una fecha para abandonar el carbón.',
     'Los países en desarrollo recibirán un fondo, aunque la cifra final no se ha hecho pública.',
-    'Ver el gráfico de la derecha para entender la evolución de las emisiones.',
+    'El gráfico de emisiones muestra cómo han evolucionado desde 2015.',
   ],
   author: 'Por Marta Ibáñez y Jorge Lledó',
   time: 'Actualizado hace 12 min',
   image: img('cumbre', 1200, 800),
+  // Borrador de texto alternativo: validar cuando la foto sea la real (ahora picsum es aleatoria)
+  imageAlt: 'Delegaciones en la sesión de clausura de la cumbre del clima',
   credit: 'Foto: Agencia Lumen',
   readTime: '6 MIN DE LECTURA',
 }
@@ -26,7 +28,7 @@ export const topStories = [
     kicker: 'Economía',
     title: 'El precio del alquiler sube por noveno trimestre consecutivo en las grandes ciudades',
     summary:
-      'La ratio de esfuerzo habitacional se sitúa en máximos históricos, con un incremento interanual del IPC subyacente que agrava la presión sobre los hogares con rentas medias-bajas y tensiona el mercado.',
+      'Los hogares nunca habían dedicado al alquiler una parte tan grande de sus ingresos. Además, la subida general de los precios aprieta aún más a las familias con ingresos medios y bajos.',
     image: img('alquiler'),
     time: 'Hace 1 h',
     readTime: '4 MIN',
@@ -58,7 +60,7 @@ export const moreStories = [
   { id: 'museo-reapertura', kicker: 'Cultura', title: 'El museo de arte contemporáneo reabre tras tres años de reformas', image: img('museo', 400, 267), time: 'Hace 5 h' },
   { id: 'liga-futbol', kicker: 'Deportes', title: 'Remontada histórica en el último minuto del derbi', image: img('futbol', 400, 267), time: 'Hace 5 h' },
   { id: 'startup-ronda', kicker: 'Tecnología', title: 'Una startup española levanta 40 millones para su asistente de voz', image: img('startup', 400, 267), time: 'Hace 6 h' },
-  { id: 'sequia-campo', kicker: 'Clima', title: 'La sequía obliga a los agricultores a cambiar de cultivos', image: img('sequia', 400, 267), time: 'Hace 7 h' },
+  { id: 'sequia-campo', kicker: 'Clima', title: 'La sequía obliga al sector agrícola a cambiar de cultivos', image: img('sequia', 400, 267), time: 'Hace 7 h' },
   { id: 'teatro-estreno', kicker: 'Cultura', title: 'Un estreno teatral agota entradas en cuestión de horas', image: img('teatro', 400, 267), time: 'Hace 8 h' },
 ]
 
@@ -85,7 +87,7 @@ export const markets = [
 ]
 
 export const mostRead = [
-  'Las 10 recetas de otoño que no te puedes perder (la número 7 te sorprenderá y querrás prepararla esta misma noche para toda tu familia)',
+  'Diez recetas de otoño para cocinar en casa',
   'Qué significa realmente la subida de tipos para tu hipoteca variable y qué opciones tienes si ya no puedes pagar la cuota mensual',
   'Guía para entender las nuevas ayudas al alquiler joven: requisitos, plazos y documentación necesaria',
   'Cinco pueblos de montaña para una escapada de fin de semana',
@@ -95,8 +97,8 @@ export const mostRead = [
 export const allArticles = [leadStory, ...topStories, ...moreStories]
 
 export const articleBody = [
-  'En el marco de la consecución de los objetivos de descarbonización previamente establecidos, y habida cuenta de la coyuntura geopolítica actual, los estados parte han procedido a la formalización de un documento de consenso cuya operatividad queda supeditada a ulteriores desarrollos normativos de carácter nacional, lo cual, según diversas fuentes consultadas, podría dilatar sustancialmente su implementación efectiva.',
+  'Los países han firmado un acuerdo para avanzar hacia los objetivos de reducción de emisiones que ya se habían marcado. Pero el texto no se aplicará hasta que cada país apruebe sus propias leyes. Según varias fuentes, eso podría retrasarlo mucho, sobre todo con la situación internacional actual.',
   'Fuentes de la delegación europea explicaron que la redacción final se cerró de madrugada, después de que varios países productores de petróleo amenazaran con abandonar la mesa. "No es el acuerdo que queríamos, pero es el acuerdo que podíamos tener", dijo una de las negociadoras.',
-  'Como puede verse en el mapa de abajo a la izquierda, las zonas en rojo son las más afectadas por el aumento de la temperatura media, mientras que las verdes han conseguido reducir sus emisiones.',
+  'El mapa siguiente señala qué regiones son las más afectadas por el aumento de la temperatura media y cuáles han conseguido reducir sus emisiones. La leyenda, debajo del mapa, explica cada color.',
   'Las organizaciones ecologistas han calificado el texto de "decepcionante" y han anunciado movilizaciones. Los mercados, por su parte, reaccionaron con subidas moderadas en el sector de las energías renovables.',
 ]
