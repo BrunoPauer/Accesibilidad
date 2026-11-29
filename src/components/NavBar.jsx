@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { photo } from '../data/articles.js'
 
 const promoImages = {
@@ -22,31 +22,50 @@ const sections = {
 export default function NavBar() {
   const [hovered, setHovered] = useState(null)
 
+  // Mientras el desplegable está abierto, Esc lo cierra esté donde esté el foco
+  // (también si se abrió solo con el ratón y el foco sigue en otra parte de la página)
+  useEffect(() => {
+    if (!hovered) return
+    const onKey = (e) => { if (e.key === 'Escape') setHovered(null) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [hovered])
+
   return (
-    <div className="navbar" onMouseLeave={() => setHovered(null)}>
+    <nav className="navbar" aria-label="Secciones" onMouseLeave={() => setHovered(null)}>
       <div className="navbar-inner">
         {Object.keys(sections).map((name) => (
-          <span key={name} className="nav-item" onMouseEnter={() => setHovered(name)}>
+          <button
+            type="button"
+            key={name}
+            className="nav-item"
+            aria-expanded={hovered === name}
+            onMouseEnter={() => setHovered(name)}
+            onClick={() => setHovered(hovered === name ? null : name)}
+          >
             {name}
-            <span className="nav-caret">▾</span>
-          </span>
+            <span className="nav-caret" aria-hidden="true">▾</span>
+          </button>
         ))}
-        <span className="nav-item nav-contact" onClick={() => (window.location.hash = '#/contacto')}>Contacto</span>
+        <a className="nav-item nav-contact" href="#/contacto">Contacto</a>
       </div>
       {hovered && (
         <div className="mega-menu">
           <div className="mega-col">
             <div className="mega-title">{hovered}</div>
-            {sections[hovered].map((s) => (
-              <span className="mega-link" key={s}>{s}</span>
-            ))}
+            {/* Subsecciones en texto: esas páginas no existen, así que no se presentan como enlaces */}
+            <ul className="mega-list">
+              {sections[hovered].map((s) => (
+                <li className="mega-link" key={s}>{s}</li>
+              ))}
+            </ul>
           </div>
           <div className="mega-col mega-promo">
-            <img src={photo(promoImages[hovered], 280, 160)} />
+            <img src={photo(promoImages[hovered], 280, 160)} alt="" />
             <div className="mega-promo-text">Lo más destacado de {hovered} esta semana</div>
           </div>
         </div>
       )}
-    </div>
+    </nav>
   )
 }
